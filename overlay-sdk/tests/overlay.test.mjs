@@ -88,3 +88,45 @@ test('an active reader receives a burst in order across the drain boundary', { t
   await done;
   assert.deepEqual(ids, Array.from({ length: 300 }, (_, n) => String(n)));
 });
+
+import { displayMessage, displayReceiver, webAlert, webTarget, createAlertAudio } from '../dist/index.js';
+
+test('web targets require an explicit UI, browser capabilities and host approval', () => {
+  const ui = { apiVersion: 1, mode: 'webview', entry: 'ui/dist/index.html' };
+  const web = { apiVersion: 1, capabilities: ['overlay.preview'] };
+  const manifest = { targets: ['linux','web'], ui, web, entry: 'dist/index.js', capabilities: ['events.publish'] };
+  assert.deepEqual(webTarget(manifest), { target: 'web', entry: ui.entry, capabilities: web.capabilities });
+  assert.equal(webTarget(manifest, []), undefined);
+  assert.equal(webTarget({ ...manifest, targets: ['linux'] }), undefined);
+  assert.equal(webTarget({ ...manifest, ui: { ...ui, entry: 'ui/../index.html' } }), undefined);
+  for (const capabilities of [['network'], ['events.publish'], ['overlay.preview','overlay.preview']]) {
+    assert.equal(webTarget({ ...manifest, web: { ...web, capabilities } }), undefined);
+  }
+});
+
+test('browser display accepts only the selected frame, epoch and monotonic sequence', () => {
+  const source = {};
+  const receive = displayReceiver(source, 'null', 'demo');
+  const alert = { document: 'main', text: 'Hello', eventId: 'one', durationMs: 5000, kind: 'gift',
+    accent: 'gold', effect: 'rise', badge: true, sound: true, volume: 25 };
+  const data = displayMessage('demo', 1, { ...alert, image: 'secret' });
+  const event = { data, source, origin: 'null', ports: [] };
+  assert.deepEqual(data.alert, alert);
+  for (const invalid of [{ sound: 1 }, { volume: 999 }, { kind: 'script' }, { document: '' }, { durationMs: 10001 }]) {
+    assert.equal(webAlert({ ...alert, ...invalid }), undefined);
+  }
+  for (const change of [{ source: {} }, { origin: 'https://other.test' }, { ports: [{}] },
+    { data: { ...data, instance: 'other' } }, { data: { ...data, url: 'extra' } }]) {
+    assert.equal(receive({ ...event, ...change }), undefined);
+  }
+  assert.deepEqual(receive(event), alert);
+  assert.equal(receive(event), undefined);
+  assert.deepEqual(receive({ ...event, data: displayMessage('demo', 2, alert) }), alert);
+});
+
+test('no audio device is safe', () => {
+  const audio = createAlertAudio();
+  audio.unlock();
+  assert.equal(audio.play(100), false);
+  audio.dispose();
+});
