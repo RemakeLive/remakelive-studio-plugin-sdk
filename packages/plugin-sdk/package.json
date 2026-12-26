@@ -1,17 +1,25 @@
 {
   "name": "@tiktools/plugin-sdk",
-  "version": "4.0.7",
+  "version": "4.1.0",
   "description": "Types and helpers for TikTools napi-vm plugins, plus the plugin manifest JSON Schema",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/plugin.ts",
+    ".": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js"
+    },
     "./plugin.schema.json": "./plugin.schema.json",
-    "./plugin-id-corpus.json": "./plugin-id-corpus.json"
+    "./plugin-id-corpus.json": "./plugin-id-corpus.json",
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    }
   },
   "files": [
-    "src/plugin.ts",
+    "src",
+    "dist",
     "plugin.schema.json",
     "README.md",
     "plugin-id-corpus.json"
