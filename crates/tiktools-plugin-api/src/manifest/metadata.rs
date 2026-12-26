@@ -6,8 +6,9 @@ use serde_json::{Map, Value};
 use super::validation::{is_safe_relative_path, is_valid_plugin_id, ManifestError};
 
 /// Build targets a plugin manifest may name in `targets`, in
-/// `platform-arch-abi` form (the same vocabulary as [`current_target`](super::current_target)).
-pub const PLUGIN_TARGETS: [&str; 6] = [
+/// native `platform-arch-abi` form, or `web` for an explicitly sandboxed UI.
+pub const PLUGIN_TARGETS: [&str; 7] = [
+    "web",
     "win32-x64-msvc",
     "win32-arm64-msvc",
     "linux-x64-gnu",
@@ -394,6 +395,7 @@ mod tests {
     #[test]
     fn plugin_targets_and_publishers_validate() {
         assert!(super::is_plugin_target("linux-x64-gnu"));
+        assert!(super::is_plugin_target("web"));
         assert!(!super::is_plugin_target("linux64"));
         assert!(super::is_valid_publisher("tiktools"));
         assert!(super::is_valid_publisher("acme-labs"));

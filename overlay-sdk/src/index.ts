@@ -182,3 +182,125 @@ export function localSource(sourceUrl: string, status?: (state: ConnectionState)
     };
   } };
 }
+
+/** The browser runs only a reviewed UI entry. Desktop grants do not transfer. */
+export const webCapabilities = ['settings.session', 'overlay.receive', 'overlay.preview', 'document.export'] as const;
+export type WebCapability = typeof webCapabilities[number];
+
+export function webTarget(manifest: unknown, allowed: readonly WebCapability[] = webCapabilities) {
+  const { targets, ui, web } = row(manifest);
+  const { entry, mode, apiVersion } = row(ui);
+  const profile = row(web);
+  if (!Array.isArray(targets) || !targets.includes('web') || profile.apiVersion !== 1 ||
+      mode !== 'webview' || apiVersion !== 1 || typeof entry !== 'string' ||
+      !/^ui\/(?:[a-zA-Z0-9_-]+\/)*index\.html$/.test(entry) || !Array.isArray(profile.capabilities)) return;
+  const capabilities: WebCapability[] = [];
+  for (const name of profile.capabilities) {
+    const grant = webCapabilities.find(key => key === name && allowed.includes(key));
+    if (!grant || capabilities.includes(grant)) return;
+    capabilities.push(grant);
+  }
+  return { target: 'web' as const, entry, capabilities };
+}
+
+/** A display message contains no account, image bytes, URLs, settings or commands. */
+export interface WebAlert extends OverlayAlert {
+  kind: 'gift' | 'follow' | 'chat' | 'winner';
+  accent: 'mint' | 'gold' | 'pink';
+  effect: 'rise' | 'fade' | 'none';
+  badge: boolean;
+  sound: boolean;
+  volume: 25 | 50 | 100;
+}
+
+export function webAlert(input: unknown): WebAlert | undefined {
+  const alert = parseAlert(input);
+  const { kind, accent, effect, badge, sound, volume } = row(input);
+  if (!alert || !alert.document || alert.durationMs > 10000 ||
+    (kind !== 'gift' && kind !== 'follow' && kind !== 'chat' && kind !== 'winner') ||
+    (accent !== 'mint' && accent !== 'gold' && accent !== 'pink') ||
+    (effect !== 'rise' && effect !== 'fade' && effect !== 'none') ||
+    typeof badge !== 'boolean' || typeof sound !== 'boolean' ||
+    (volume !== 25 && volume !== 50 && volume !== 100)) return;
+  return { ...alert, kind, accent, effect, badge, sound, volume };
+}
+
+export const webAlertType = 'tiktools:overlay:display:v1';
+
+export function displayMessage(instance: string, sequence: number, input: unknown) {
+  const alert = webAlert(input);
+  if (!alert || !/^[\w-]{1,128}$/.test(instance) || !Number.isSafeInteger(sequence) || sequence < 1) return;
+  return { type: webAlertType, instance, sequence, alert };
+}
+
+/** Create one receiver per frame load. Verify the immediate source and the
+ * expected origin (including opaque sandboxes) before interpreting the data. */
+export function displayReceiver(source: Window, origin: string, instance: string) {
+  let last = 0;
+  return (event: MessageEvent): WebAlert | undefined => {
+    if (!source || !origin || event.source !== source || event.origin !== origin || event.ports.length) return;
+    const data = row(event.data);
+    if (data.type !== webAlertType || data.instance !== instance || typeof data.sequence !== 'number'
+      || data.sequence <= last || Object.keys(data).length !== 4) return;
+    const message = displayMessage(instance, data.sequence, data.alert);
+    if (!message) return;
+    last = message.sequence;
+    return message.alert;
+  };
+}
+
+/** Optional, host-provided adapter for a sandboxed editor. */
+export interface WebOverlayHost {
+  apiVersion: 1;
+  preview?(alert: WebAlert): Promise<void>;
+  exportDocument?(scene: string): Promise<void>;
+}
+
+export function webOverlayHost(): WebOverlayHost | undefined {
+  const host = (globalThis as { tiktoolsWeb?: WebOverlayHost }).tiktoolsWeb;
+  return host?.apiVersion === 1 ? host : undefined;
+}
+
+/** One reusable voice per output surface. Unlock in a trusted interaction.
+ * Never enqueue missed cues on a suspended device. */
+export function createAlertAudio() {
+  let context: AudioContext | undefined;
+  let voice: OscillatorNode | undefined;
+  function stop() {
+    voice?.disconnect();
+    voice = undefined;
+  }
+  function unlock(): void {
+    try {
+      if (!context || context.state === 'closed') context = new AudioContext();
+      if (context.state !== 'running') void context.resume().catch(() => {});
+    } catch { /* Visual alerts remain available without an audio device. */ }
+  }
+  function play(volume: WebAlert['volume']): boolean {
+    stop();
+    if (!context || context.state !== 'running' || ![25, 50, 100].includes(volume)) return false;
+    try {
+      const start = context.currentTime;
+      const tone = context.createOscillator();
+      const gain = context.createGain();
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.09 * volume / 100, start + .006);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + .22);
+      tone.connect(gain).connect(context.destination);
+      tone.onended = () => {
+        tone.disconnect();
+        gain.disconnect();
+        if (voice === tone) voice = undefined;
+      };
+      voice = tone;
+      tone.start();
+      tone.stop(start + .23);
+      return true;
+    } catch { stop(); return false; }
+  }
+  return { unlock, play, stop, dispose() {
+    stop();
+    void context?.close().catch(() => {});
+    context = undefined;
+  } };
+}
