@@ -4,3 +4,4 @@ node_modules/
 artifacts/
 /host-artifacts/
 /overlay-artifacts/
+/packages/plugin-sdk/dist/

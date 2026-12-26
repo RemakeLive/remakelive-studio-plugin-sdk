@@ -54,7 +54,7 @@
     "targets": {
       "type": "array",
       "items": {
-        "enum": ["win32", "linux", "darwin", "win32-x64-msvc", "win32-arm64-msvc", "linux-x64-gnu", "linux-arm64-gnu", "darwin-x64-darwin", "darwin-arm64-darwin"]
+        "enum": ["web", "win32", "linux", "darwin", "win32-x64-msvc", "win32-arm64-msvc", "linux-x64-gnu", "linux-arm64-gnu", "darwin-x64-darwin", "darwin-arm64-darwin"]
       }
     },
     "actionTypes": { "type": "array", "maxItems": 128, "items": { "type": "object" } },

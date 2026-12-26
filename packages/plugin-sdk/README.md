@@ -98,3 +98,39 @@ Translation values may document automation placeholders such as
 `{{ event.data.comment }}` verbatim. They are data rather than interpolation;
 if vue-i18n cannot compile those braces as a message, the host falls back to
 the raw translation in the active locale before using the descriptor default.
+
+## Typed commands and callbacks
+
+Install the SDK archive from GitHub with Bun. The web entry includes JavaScript,
+TypeScript 7 declarations, declaration maps and the corresponding sources.
+Share one contract module between your plugin and the host.
+
+```ts
+import { command, definePluginApi } from '@tiktools/plugin-sdk/web'
+
+const label = (x: unknown) => typeof x === 'string' && x.length <= 80 ? x : undefined
+const count = (x: unknown) => typeof x === 'number' && Number.isSafeInteger(x) ? x : undefined
+const api = definePluginApi({
+  commands: { measure: command(label, count) },
+  events: { changed: label },
+})
+
+const { port1, port2 } = new MessageChannel()
+const host = api.serve(port1, { measure: text => text.length })
+const plugin = api.connect(port2)
+const off = plugin.on('changed', text => console.log(text))
+host.emit('changed', 'Welcome')
+const size = await plugin.call('measure', 'Welcome')
+off()
+plugin.dispose()
+host.dispose()
+```
+
+Use a fresh private port per instance. Validate the frame source and expected
+origin before accepting it. In a sandbox use the injected `pluginPort()`.
+Declare `web` in targets and a local WebView UI. Check `webEntry(manifest)`
+after verifying the archive. Desktop grants never carry over. Only handlers
+explicitly bound by the host can run. Omit unsupported operations. Decode and
+project untrusted values, returning undefined for invalid data. Handlers receive
+an AbortSignal on disposal. A timeout has an uncertain outcome. Never retry an
+effect automatically.

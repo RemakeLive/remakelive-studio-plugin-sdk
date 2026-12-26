@@ -9,9 +9,10 @@
   "scripts": {
     "check:overlay": "tsc -p overlay-sdk && node --test overlay-sdk/tests/overlay.test.mjs",
     "pack:overlay": "tsc -p overlay-sdk && bun scripts/pack-overlay.ts",
-    "check:web": "tsc --noEmit -p packages/host-view && vue-tsc --noEmit -p packages/plugin-sdk && vue-tsc --noEmit -p packages/plugin-ui && bun test --preload ./tests/web/setup-dom.ts tests/web",
+    "check:web": "bun run build:sdk && node node_modules/ts-native/bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck tests/sdk-consumer.ts && tsc --noEmit -p packages/host-view && vue-tsc --noEmit -p packages/plugin-sdk && vue-tsc --noEmit -p packages/plugin-ui && bun test --preload ./tests/web/setup-dom.ts tests/web",
     "pack:host": "bun scripts/pack-host.ts",
-    "pack:web": "bun scripts/pack-web.ts"
+    "build:sdk": "node node_modules/ts-native/bin/tsc -p packages/plugin-sdk/tsconfig.build.json",
+    "pack:web": "bun run build:sdk && bun scripts/pack-web.ts"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
@@ -19,6 +20,7 @@
     "ajv": "8.20.0",
     "happy-dom": "21.0.4",
     "typescript": "^6.0.3",
+    "ts-native": "npm:typescript@7.1.2",
     "vue": "^3.5.47",
     "vue-tsc": "3.4.1"
   }

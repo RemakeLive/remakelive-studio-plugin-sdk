@@ -9,8 +9,8 @@ for (const pkg of ['plugin-sdk', 'plugin-ui']) {
   const packageLicense = await readFile(resolve(root, 'packages', pkg, 'LICENSE'));
   if (!license.equals(packageLicense)) throw new Error(`License notice is out of sync: ${pkg}`);
   const result = Bun.spawnSync(
-    ['npm', 'pack', `./packages/${pkg}`, '--pack-destination', output, '--ignore-scripts'],
-    { cwd: root, stdout: 'inherit', stderr: 'inherit' },
+    [process.execPath, 'pm', 'pack', '--destination', output, '--ignore-scripts'],
+    { cwd: resolve(root, 'packages', pkg), stdout: 'inherit', stderr: 'inherit' },
   );
   if (!result.success) throw new Error(`Could not pack ${pkg}: exit ${result.exitCode}`);
 }
