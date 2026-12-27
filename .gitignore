@@ -5,3 +5,4 @@ artifacts/
 /host-artifacts/
 /overlay-artifacts/
 /packages/plugin-sdk/dist/
+examples/perry-process-plugin/dist/

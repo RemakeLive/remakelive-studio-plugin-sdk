@@ -1,0 +1,27 @@
+name: Perry process plugin
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Perry 0.5.1665
+        run: npm install -g @perryts/perry@0.5.1665
+      - name: Compile and exercise the process plugin
+        working-directory: examples/perry-process-plugin
+        env:
+          CI: "true"
+          PERRY_NO_TELEMETRY: "1"
+        run: |
+          set -euo pipefail
+          perry --version
+          mkdir -p dist
+          perry compile src/index.ts -o dist/perry-process-plugin
+          python3 tests/protocol.py dist/perry-process-plugin

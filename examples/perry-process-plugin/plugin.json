@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "id": "perry.example",
+  "name": "Perry process example",
+  "version": "0.1.0",
+  "runtime": "process",
+  "entry": "dist/perry-process-plugin",
+  "protocolVersion": 1,
+  "capabilities": ["host.call", "events.enrich"],
+  "permissions": [],
+  "actionTypes": [
+    {
+      "id": "perry.hello",
+      "version": 1,
+      "title": { "default": "Say hello" },
+      "description": { "default": "Return a greeting from the Perry process plugin." }
+    },
+    {
+      "id": "perry.host-status",
+      "version": 1,
+      "title": { "default": "Read host status" },
+      "description": { "default": "Call the host over the loopback reverse channel." }
+    }
+  ],
+  "processorTypes": [
+    {
+      "id": "perry.annotate",
+      "title": { "default": "Annotate comment length" },
+      "description": { "default": "Return a small enrichment annotation." }
+    }
+  ]
+}

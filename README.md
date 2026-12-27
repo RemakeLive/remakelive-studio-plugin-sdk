@@ -44,6 +44,8 @@ tiktools_process_plugin!(Hello);
 
 The host communicates with this process over framed stdin/stdout. Send diagnostic output to stderr. The [example implementation](examples/process-plugin/src/main.rs) includes a [manifest](examples/process-plugin/plugin.json) and a [protocol test](examples/process-plugin/tests/protocol.rs). Build it with `cargo build -p example-process-plugin --locked` and package the executable at the path selected by the manifest. When staging manually on Windows, set the entry to `example-process-plugin.exe`. For native plugins, `tiktools_export_native_plugin!` exposes the versioned C ABI. See the [native macro tests](crates/tiktools-plugin-sdk/tests/native_macro.rs).
 
+A TypeScript process plugin can be compiled with PerryTS instead of Rust. See the [Perry example](examples/perry-process-plugin/README.md): `perry compile` produces the executable named by the manifest, and `python3 examples/perry-process-plugin/tests/protocol.py` checks framing, calls and `host.call`.
+
 ## Features
 
 The SDK has no default features. `http-client` enables the HTTP helper with reqwest's rustls provider; `providers` adds native package download and staging support and includes `http-client`. For an embedding application that installs its own rustls provider, the corresponding `http-client-no-provider` and `providers-no-provider` features leave provider installation to the application. Select the pair appropriate for your runtime. The API, macros and store do not need these features.
