@@ -1,7 +1,7 @@
 //! Runtime-neutral contracts shared by the host and installable plugins.
 //!
 //! This crate deliberately does not depend on the desktop, database, Tokio, or
-//! TikTok crates. Plugin authors can use it without compiling TikTools itself.
+//! TikTok crates. Plugin authors can use it without compiling RemakeLive Studio itself.
 
 #![warn(missing_docs)]
 

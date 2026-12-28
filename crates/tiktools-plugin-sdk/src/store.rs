@@ -1,4 +1,4 @@
-//! Plugin-side access to the TikTools store. The implementation lives in
+//! Plugin-side access to the RemakeLive Studio store. The implementation lives in
 //! `tiktools-plugin-store` and is shared with the host, so a plugin and the
 //! host read and write the same format.
 

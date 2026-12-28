@@ -1,6 +1,6 @@
-# TikTools plugin SDK
+# RemakeLive Studio plugin SDK
 
-Rust contracts and runtime helpers for building plugins for [TikTools](https://github.com/RemakeLive/TikTools-app). This workspace extracts the plugin crates from the application at commit `58fa6aa073b3a50100a682d883710c4a8a8a97bc`, retaining their 4.7.0 versions, protocol and native ABI. Match the SDK revision to your target host: the crate version alone does not guarantee compatibility with every TikTools release.
+Rust contracts and runtime helpers for building plugins for [RemakeLive Studio](https://github.com/RemakeLive/remakelive-studio). This workspace extracts the plugin crates from the application at commit `58fa6aa073b3a50100a682d883710c4a8a8a97bc`, retaining their 4.7.0 versions, protocol and native ABI. Match the SDK revision to your target host: the crate version alone does not guarantee compatibility with every RemakeLive Studio release.
 
 - `tiktools-plugin-api`: manifests, versioned messages, framing and native ABI types.
 - `tiktools-plugin-sdk`: the `Plugin` trait, typed calls and process/native adapters.
@@ -22,7 +22,7 @@ When the SDK revision is on GitHub, depend on its tested commit:
 
 ```toml
 [dependencies]
-tiktools-plugin-sdk = { git = "https://github.com/RemakeLive/tiktools-plugin-sdk.git", rev = "REVISION" }
+tiktools-plugin-sdk = { git = "https://github.com/RemakeLive/remakelive-studio-plugin-sdk.git", rev = "REVISION" }
 ```
 
 Implement the trait and export the process entry point:
@@ -88,14 +88,14 @@ release artifacts or the minimum supported Rust version.
 ## Web plugin packages
 
 - `@tiktools/plugin-sdk`: TypeScript guest helpers, the manifest schema and shared plugin ID corpus.
-- `@tiktools/plugin-ui`: Vue and DOM components, the broker client and the tour integration. TikTools retains control of the broker and supplies these modules to installed plugin frames. Packaging the SDK for authoring does not grant a plugin any additional permissions.
+- `@tiktools/plugin-ui`: Vue and DOM components, the broker client and the tour integration. RemakeLive Studio retains control of the broker and supplies these modules to installed plugin frames. Packaging the SDK for authoring does not grant a plugin any additional permissions.
 
-Install both packages from a versioned [GitHub release](https://github.com/RemakeLive/tiktools-plugin-sdk/releases). No app checkout or npm publication is required:
+Install both packages from a versioned [GitHub release](https://github.com/RemakeLive/remakelive-studio-plugin-sdk/releases). No app checkout or npm publication is required:
 
 ```sh
 bun add \
-  https://github.com/RemakeLive/tiktools-plugin-sdk/releases/download/web-sdk-v4.0.6-ui-v4.4.8/tiktools-plugin-sdk-4.0.6.tgz \
-  https://github.com/RemakeLive/tiktools-plugin-sdk/releases/download/web-sdk-v4.0.6-ui-v4.4.8/tiktools-plugin-ui-4.4.8.tgz
+  https://github.com/RemakeLive/remakelive-studio-plugin-sdk/releases/download/web-sdk-v4.0.6-ui-v4.4.8/tiktools-plugin-sdk-4.0.6.tgz \
+  https://github.com/RemakeLive/remakelive-studio-plugin-sdk/releases/download/web-sdk-v4.0.6-ui-v4.4.8/tiktools-plugin-ui-4.4.8.tgz
 ```
 
 The GitHub tag includes both independently versioned packages: `web-sdk-v<SDK version>-ui-v<UI version>`. Push the matching tag from a reviewed commit to publish the two verified CI-built tarballs and `SHA256SUMS.txt`. Existing releases are not overwritten. npm publication is deferred.

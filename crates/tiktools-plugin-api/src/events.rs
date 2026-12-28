@@ -2,7 +2,7 @@
 //!
 //! The host deliberately converts its internal domain enum into this small
 //! JSON envelope before crossing a plugin boundary.  Plugin authors therefore
-//! depend on a versioned topic/data shape instead of TikTools' Rust event ABI.
+//! depend on a versioned topic/data shape instead of RemakeLive Studio's Rust event ABI.
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

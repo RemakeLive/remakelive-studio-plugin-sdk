@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Small proc macros for TikTools plugin runtime bridges"
+description = "Small proc macros for RemakeLive Studio plugin runtime bridges"
 
 [lib]
 proc-macro = true

@@ -24,7 +24,7 @@ pub const MAX_SUPPORTED_SCHEMA_VERSION: u32 = 3;
 /// plugin runtimes it can execute. Used to vet a manifest before loading.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct HostCompat {
-    /// Running TikTools version, matched against `engines.tiktools`.
+    /// Running RemakeLive Studio version, matched against `engines.tiktools`.
     pub host_version: semver::Version,
     /// Host target in `platform-arch-abi` form (for example `linux-x64-gnu`),
     /// matched against a manifest's `targets` and artifact targets.
@@ -116,7 +116,7 @@ impl fmt::Display for Incompatibility {
             Self::HostVersion { required, host } => {
                 write!(
                     formatter,
-                    "plugin requires TikTools {required} (this host is {host})"
+                    "plugin requires RemakeLive Studio {required} (this host is {host})"
                 )
             }
             Self::Target { host, .. } => {

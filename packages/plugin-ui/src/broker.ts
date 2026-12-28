@@ -202,7 +202,7 @@ export interface NativeTikTools {
 
 declare global {
   interface Window {
-    /** Injected by the TikTools host into plugin pages; absent in iframes. */
+    /** Injected by the RemakeLive Studio host into plugin pages; absent in iframes. */
     tiktools?: NativeTikTools;
   }
 }

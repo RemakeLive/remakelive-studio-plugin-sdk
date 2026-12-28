@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Developer-friendly, runtime-neutral SDK for TikTools plugins"
+description = "Developer-friendly, runtime-neutral SDK for RemakeLive Studio plugins"
 
 [features]
 default = []
@@ -18,7 +18,7 @@ providers = [
     "dep:flate2",
     "dep:base64",
 ]
-# TikTools binaries: rustls is compiled without a provider; the application
+# RemakeLive Studio binaries: rustls is compiled without a provider; the application
 # installs one through tiktools-tls before building any client.
 http-client-no-provider = ["dep:reqwest", "reqwest/rustls-no-provider"]
 providers-no-provider = [

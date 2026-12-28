@@ -1,4 +1,4 @@
-//! Developer-facing SDK for TikTools plugins.
+//! Developer-facing SDK for RemakeLive Studio plugins.
 //!
 //! The SDK is intentionally runtime-neutral. It provides typed calls/results,
 //! a small plugin trait, and adapters for the existing framed process and

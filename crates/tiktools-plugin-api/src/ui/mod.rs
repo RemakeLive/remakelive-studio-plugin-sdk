@@ -1,7 +1,7 @@
 //! Typed declarative plugin UI contract (uiVersion 1).
 //!
 //! Canonical host-side contract for plugin UI descriptors. Plugins describe
-//! UI as data; the TikTools frontend renders trusted host components. The
+//! UI as data; the RemakeLive Studio frontend renders trusted host components. The
 //! contract is intentionally closed: new domains compose these primitives
 //! instead of adding domain-specific section kinds.
 //!

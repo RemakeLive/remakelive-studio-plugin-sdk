@@ -41,7 +41,7 @@ jobs:
           path: release-assets/
           if-no-files-found: error
   publish:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/web-sdk-v') && github.repository == 'RemakeLive/tiktools-plugin-sdk'
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/web-sdk-v') && github.repository == 'RemakeLive/remakelive-studio-plugin-sdk'
     needs: test-and-pack
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Small, versioned, runtime-neutral TikTools plugin contracts"
+description = "Small, versioned, runtime-neutral RemakeLive Studio plugin contracts"
 
 [dependencies]
 serde.workspace = true
