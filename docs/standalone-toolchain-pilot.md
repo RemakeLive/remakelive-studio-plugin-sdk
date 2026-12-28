@@ -1,14 +1,14 @@
 # Standalone plugin authoring pilot
 
-[RemakeLive/TikTools-app#237](https://github.com/RemakeLive/TikTools-app/issues/237) asks whether a catalog checkout can compile and package a real plugin without fetching the desktop application. This is a proof of that boundary, not a new release pipeline. It uses Remote Control, a real Rust process plugin with a Vue UI and utility CSS.
+[RemakeLive/remakelive-studio#237](https://github.com/RemakeLive/remakelive-studio/issues/237) asks whether a catalog checkout can compile and package a real plugin without fetching the desktop application. This is a proof of that boundary, not a new release pipeline. It uses Remote Control, a real Rust process plugin with a Vue UI and utility CSS.
 
-The pilot covers authoring and pack/stage only. Installing packages, interpreting trust, and running a plugin still belong to TikTools-app. The only exercised action is status on the app host's stdio interface. No Cloud login, relay, release keys, or public listener are needed.
+The pilot covers authoring and pack/stage only. Installing packages, interpreting trust, and running a plugin still belong to RemakeLive Studio. The only exercised action is status on the app host's stdio interface. No Cloud login, relay, release keys, or public listener are needed.
 
 ## Reproduce
 
 Once the workflow is on the default branch, run **Standalone toolchain pilot** manually from Actions. Opening or updating a pull request does not start it. The Linux x86-64 and native Windows x64 jobs are capped at 10 minutes each and upload two JSON evidence files per target, not binaries. The host checkout happens only after the package is created.
 
-For a local rerun, the workflow pins a [standalone toolchain snapshot](https://github.com/RemakeLive/tiktools-plugin-sdk/tree/681c3da3503bd5e654d4a6e2fd2ab3383308ee14), [catalog revision](https://github.com/nglmercer/plugins-example-tiktools/tree/bad5d81bb9eb756cec2a19b5a74ab2dbadb22cd3), and [host revision](https://github.com/RemakeLive/TikTools-app/tree/21ec46233aaf82631f0620490907173e7e293542). Check out those three commits separately. Use an x64 Linux or native x64 Windows host with Rust 1.100.1, Node.js and a native Python 3.9+ interpreter. The pilot builds for the host, not a cross-compilation target. On Windows, open Git Bash from the MSVC x64 Developer Command Prompt and choose a short build path. The script selects the absolute MSVC linker instead of Git Bash’s `link.exe`. Use a new output directory on each invocation.
+For a local rerun, the workflow pins a [standalone toolchain snapshot](https://github.com/RemakeLive/remakelive-studio-plugin-sdk/tree/681c3da3503bd5e654d4a6e2fd2ab3383308ee14), [catalog revision](https://github.com/nglmercer/plugins-example-tiktools/tree/bad5d81bb9eb756cec2a19b5a74ab2dbadb22cd3), and [host revision](https://github.com/RemakeLive/remakelive-studio/tree/21ec46233aaf82631f0620490907173e7e293542). Check out those three commits separately. Use an x64 Linux or native x64 Windows host with Rust 1.100.1, Node.js and a native Python 3.9+ interpreter. The pilot builds for the host, not a cross-compilation target. On Windows, open Git Bash from the MSVC x64 Developer Command Prompt and choose a short build path. The script selects the absolute MSVC linker instead of Git Bash’s `link.exe`. Use a new output directory on each invocation.
 
 Place the checkouts side by side. `pilot-verification` is the checkout containing this guide and the verification scripts; it is separate from the pinned toolchain checkout.
 
@@ -73,16 +73,16 @@ output="$workspace/output" # package.py creates this child directory
 
 Run this as one Bash script. Do not run the smoke command if packaging or staging fails; a partially produced archive is not valid pilot evidence.
 
-See the workflow for host system dependencies. The package step copies the catalog to temporary storage, replaces only the two Rust SDK pins, uses the replacement lockfile from the proof snapshot, and verifies the locked dependency graph contains no TikTools-app source. It does not modify either source checkout. All profiling is limited to these representative authoring commands.
+See the workflow for host system dependencies. The package step copies the catalog to temporary storage, replaces only the two Rust SDK pins, uses the replacement lockfile from the proof snapshot, and verifies the locked dependency graph contains no RemakeLive Studio source. It does not modify either source checkout. All profiling is limited to these representative authoring commands.
 
 ## What the evidence proves
 
 - The standalone devkit and plugin backend build with pinned Rust dependencies; Vize and utility CSS still compile the expected Vue/CSS output.
 - The archive keeps the same manifest except for the platform-specific entry and target. The devkit and an independent ZIP read verify checksums; packaging the same executable and assets twice produces identical bytes. This does not prove that two separate Rust builds or machines produce byte-identical executables.
-- TikTools installs the unsigned test archive in a disposable profile, starts the plugin, and gets a status response via stdio while Cloud is signed out and the relay is stopped. No production trust rule is changed.
+- RemakeLive Studio installs the unsigned test archive in a disposable profile, starts the plugin, and gets a status response via stdio while Cloud is signed out and the relay is stopped. No production trust rule is changed.
 - `freshTarget` and `warmTarget` time the same locked builds before and after populating a disposable target directory; the fresh run can still use downloaded Cargo sources. Package verification/staging is timed separately. These figures do not measure an app CI improvement.
 
-The initial pilot returned status in 51 ms on Linux and [23 ms on a native Windows runner](https://github.com/RemakeLive/tiktools-plugin-sdk/actions/runs/48965109895/job/150604924528). A one-shot standalone action did not provide the reverse host calls this plugin needs; the hosted stdio check does.
+The initial pilot returned status in 51 ms on Linux and [23 ms on a native Windows runner](https://github.com/RemakeLive/remakelive-studio-plugin-sdk/actions/runs/48965109895/job/150604924528). A one-shot standalone action did not provide the reverse host calls this plugin needs; the hosted stdio check does.
 
 ## Dependency boundary and rollback
 

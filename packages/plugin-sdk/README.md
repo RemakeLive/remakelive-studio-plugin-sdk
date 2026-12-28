@@ -1,6 +1,6 @@
 # @tiktools/plugin-sdk
 
-Types and helpers for TypeScript plugins that run in the TikTools `napi-vm`
+Types and helpers for TypeScript plugins that run in the RemakeLive Studio `napi-vm`
 runtime, plus the JSON Schema for `plugin.json`.
 
 ```ts
@@ -28,7 +28,7 @@ against the manifest's `capabilities` and `permissions`.
 
 Trusted, allowlisted `.node` addons are an explicit exception: they execute
 native code inside the host process with its OS privileges, outside the
-JavaScript capability boundary. See the [runtime trust limits](https://github.com/RemakeLive/TikTools-app/blob/remake/docs/content/en/developer/plugins/runtimes.md)
+JavaScript capability boundary. See the [runtime trust limits](https://github.com/RemakeLive/remakelive-studio-site/blob/main/docs/content/en/developer/plugins/runtimes.md)
 before loading native dependencies. A process plugin has crash isolation,
 but its executable also retains ordinary user OS permissions.
 

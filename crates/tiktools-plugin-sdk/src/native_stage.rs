@@ -1,6 +1,6 @@
 //! Stage a local napi-rs native package into a plugin directory.
 //!
-//! Minimal alternative to `npm install` for TikTools `napi-vm` native
+//! Minimal alternative to `npm install` for RemakeLive Studio `napi-vm` native
 //! addons: pure Rust, no Node.js, no registry, no lifecycle scripts, no
 //! shelling out to the `napi` CLI. The caller points at an already-built
 //! package directory (a checkout, an extracted artifact set) and the

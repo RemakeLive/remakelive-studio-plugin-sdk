@@ -18,7 +18,7 @@ pub fn tiktools_process_plugin(input: TokenStream) -> TokenStream {
         "fn main() -> ::tiktools_plugin_sdk::PluginResult<()> {{ ::tiktools_plugin_sdk::run_process_plugin::<{plugin}>() }}"
     )
     .parse()
-    .expect("TikTools process-plugin macro output should parse")
+    .expect("RemakeLive Studio process-plugin macro output should parse")
 }
 
 /// Generates the reviewed native C ABI bridge for a `Plugin + Default` type.
@@ -77,5 +77,5 @@ pub fn tiktools_export_native_plugin(input: TokenStream) -> TokenStream {
         "#
     )
     .parse()
-    .expect("TikTools native-plugin macro output should parse")
+    .expect("RemakeLive Studio native-plugin macro output should parse")
 }

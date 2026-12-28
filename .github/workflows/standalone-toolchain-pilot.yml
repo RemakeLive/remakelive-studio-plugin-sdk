@@ -34,7 +34,7 @@ jobs:
       # Immutable pilot input. Production packages still use the in-app packager.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: RemakeLive/tiktools-plugin-sdk
+          repository: RemakeLive/remakelive-studio-plugin-sdk
           ref: 681c3da3503bd5e654d4a6e2fd2ab3383308ee14
           path: pilot-toolchain
           persist-credentials: false
@@ -84,7 +84,7 @@ jobs:
       # Keep this checkout below the packaging step: the catalog cannot use app crates.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: RemakeLive/TikTools-app
+          repository: RemakeLive/remakelive-studio
           ref: 21ec46233aaf82631f0620490907173e7e293542
           path: pilot-host
           persist-credentials: false

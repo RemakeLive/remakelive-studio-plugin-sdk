@@ -1,4 +1,4 @@
-//! Process-runtime helpers for paths supplied by the TikTools launcher.
+//! Process-runtime helpers for paths supplied by the RemakeLive Studio launcher.
 //!
 //! These are intentionally outside `PluginContext`: WASM and native ABI
 //! plugins do not necessarily have meaningful process paths.

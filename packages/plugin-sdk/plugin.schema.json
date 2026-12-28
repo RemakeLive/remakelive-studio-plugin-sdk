@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "TikTools plugin manifest",
+  "title": "RemakeLive Studio plugin manifest",
   "type": "object",
   "required": ["schemaVersion", "id", "name", "version", "runtime"],
   "$defs": {
@@ -211,7 +211,7 @@
     "engines": {
       "type": "object",
       "properties": {
-        "tiktools": { "type": "string", "description": "Semver range of TikTools versions this plugin supports, for example >=0.4.0." }
+        "tiktools": { "type": "string", "description": "Semver range of RemakeLive Studio versions this plugin supports, for example >=0.4.0." }
       }
     },
     "dependencies": {

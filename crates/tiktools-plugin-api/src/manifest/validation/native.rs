@@ -32,7 +32,7 @@ pub fn current_arch() -> String {
 /// Whether this binary links musl libc. Compile-time detection is the
 /// reliable determination here: a process cannot change its libc at
 /// runtime, so the libc that will `dlopen` a `.node` file is fixed when
-/// TikTools itself is built.
+/// RemakeLive Studio itself is built.
 pub fn is_musl() -> bool {
     cfg!(target_env = "musl")
 }

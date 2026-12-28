@@ -1,7 +1,7 @@
 # @tiktools/plugin-ui
 
-Broker client for TikTools plugin pages that use `"ui": { "mode": "webview" }`.
-A plugin UI never talks to the main TikTools window. It reaches the host only
+Broker client for RemakeLive Studio plugin pages that use `"ui": { "mode": "webview" }`.
+A plugin UI never talks to the main RemakeLive Studio window. It reaches the host only
 through this broker:
 
 - in the desktop app the host injects `window.tiktools` into the isolated
@@ -134,7 +134,7 @@ whole frame catalog and should not be mixed with this helper. Guide execution st
 
 `@tiktools/plugin-ui/tour` exposes the shared [Tour Engine](https://github.com/RemakeLive/tour-engine)
 API inside the plugin document. `startTour` injects a tour-specific stylesheet
-once per document. TikTools serves the bundled module from the existing host
+once per document. RemakeLive Studio serves the bundled module from the existing host
 resource path so packaged webviews can load it under the plugin CSP.
 
 The adapter pins Tour Engine 0.2.1. A new tour stops the previous one in the same
@@ -193,7 +193,7 @@ startTour(
 );
 ```
 
-From the root of a [TikTools app checkout](https://github.com/RemakeLive/TikTools-app),
+From the root of a [RemakeLive Studio app checkout](https://github.com/RemakeLive/remakelive-studio),
 the devkit `webview-ui` template includes a complete local testbed covering
 hash redirection, tabs, a native modal, input/select/checkbox completion,
 automatic input/select demonstrations, keyboard controls and backward state

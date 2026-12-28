@@ -30,7 +30,7 @@ pub const PLUGIN_CATEGORIES: [&str; 8] = [
     "ai",
 ];
 
-/// Key in the manifest `engines` object that carries the TikTools host
+/// Key in the manifest `engines` object that carries the RemakeLive Studio host
 /// version range (`engines.tiktools`).
 pub const HOST_ENGINE: &str = "tiktools";
 
@@ -82,7 +82,7 @@ pub struct PackageMetadata {
     /// Source repository URL, `https://` only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub repository: Option<String>,
-    /// Required TikTools version range (`engines.tiktools`), a semver
+    /// Required RemakeLive Studio version range (`engines.tiktools`), a semver
     /// requirement such as `>=0.4.0, <0.6.0`, stored trimmed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub engine: Option<String>,

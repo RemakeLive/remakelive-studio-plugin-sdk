@@ -104,7 +104,7 @@ impl PluginRuntimeKind {
 #[serde(rename_all = "lowercase")]
 pub enum PluginTrust {
     /// Trusted in-process native code, or a process executable whose OS
-    /// permissions remain outside TikTools' protocol policy.
+    /// permissions remain outside RemakeLive Studio's protocol policy.
     #[default]
     Trusted,
     /// A runtime that supplies an actual execution sandbox, currently the
